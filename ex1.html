@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Document</title>
+</head>
+<body>
+<script>
+class Student {
+    constructor(nom, age) {
+        this.nom = nom;
+        this.age = age;
+        this.grades = [];
+    }
+
+    addGrade(grade) {
+        this.grades.push(grade);
+    }
+
+    getAverageGrade() {
+        let sum = 0;
+        for (let grade of this.grades) {
+            sum += grade;
+        }
+        return sum / this.grades.length;
+    }
+}
+
+// Tableau d'étudiants
+let students = [
+    new Student("zineb", 22),
+    new Student("rania", 19),
+    new Student("halima", 20)
+];
+
+// Ajout des notes
+students[0].addGrade(15);
+students[0].addGrade(18);
+
+students[1].addGrade(14);
+students[1].addGrade(17);
+
+students[2].addGrade(10);
+students[2].addGrade(13);
+
+// Affichage nom + moyenne
+for (let student of students) {
+    console.log(student.nom + " : " + student.getAverageGrade());
+}
+
+// Moyenne générale
+let total = 0;
+for (let student of students) {
+    total += student.getAverageGrade();
+}
+let moyenneGenerale = total / students.length;
+console.log("Moyenne générale de tous les étudiants : " + moyenneGenerale);
+
+// Recherche de l'étudiant "Amine"
+let studentAmine = students.find(student => student.nom.toLowerCase() === "amine");
+console.log(studentAmine ? studentAmine : "Aucun étudiant nommé Amine trouvé.");
+//étudiants ayant une note ≥ 12
+notebien = []
+for (let student of students) {
+    for (let grade of student.grades) {
+        if (grade >= 12) {
+            notebien.push(student);
+            break; 
+        }
+    }
+}
+notebien.forEach(student => {
+    console.log("Nom :", student.nom);
+    console.log("Âge :", student.age);
+    console.log("Notes :", student.grades.join(", "));
+    console.log("Moyenne :", student.getAverageGrade());
+    console.log("------------------------");
+});
+</script>
+</body>
+</html>
